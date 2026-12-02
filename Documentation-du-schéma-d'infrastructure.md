@@ -1,5 +1,3 @@
-# Documentation du schéma d'infrastructure – Projet Payroll
-
 ## Vue d'ensemble
 
 Application de gestion d'employés basée sur des microservices, déployée avec Docker Compose. Toutes les requêtes passent par une API Gateway qui les redirige vers le microservice adapté. Les données sont stockées dans une base MySQL.
