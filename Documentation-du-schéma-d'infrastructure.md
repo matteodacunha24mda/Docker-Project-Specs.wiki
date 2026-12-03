@@ -48,5 +48,4 @@ Réseau privé qui relie tous les conteneurs. Ils se trouvent entre eux par leur
 2. Les **microservices** démarrent une fois la base prête.
 3. La **gateway** démarre une fois les microservices prêts.
 
-Docker vérifie chaque étape avec des healthchecks.
 
