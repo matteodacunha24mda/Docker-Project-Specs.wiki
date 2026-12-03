@@ -2,9 +2,6 @@
 
 <img width="1417" height="734" alt="image" src="https://github.com/user-attachments/assets/9fa3a6d6-e3ed-443b-b241-8fbc4031b806" />
 
-
-Application de gestion d'employés basée sur des microservices, déployée avec Docker Compose. Toutes les requêtes passent par une API Gateway qui les redirige vers le microservice adapté. Les données sont stockées dans une base MySQL.
-
 ## Composants
 
 ### Client
