@@ -13,12 +13,10 @@ Envoie les requêtes HTTP (par exemple avec `curl`) vers `localhost` sur le port
 ### API Gateway (Nginx, port 80)
 Reverse proxy qui reçoit toutes les requêtes et les redirige vers le bon microservice selon la méthode HTTP (GET, POST, PUT ou DELETE).
 
-- Les autres méthodes sont rejetées (erreur 405).
-- Si un service est arrêté, il renvoie une erreur 503.
 - C'est le seul conteneur dont le port est publié vers l'extérieur.
 
 ### Microservices (Spring Boot / Java 17, port 8080)
-Chaque microservice a un seul rôle (principe : une responsabilité par service). Ils sont accessibles uniquement depuis le réseau Docker.
+Chaque microservice a un seul rôle. Ils sont accessibles uniquement depuis le réseau Docker.
 
 | Microservice | Rôle |
 |---|---|
@@ -28,7 +26,7 @@ Chaque microservice a un seul rôle (principe : une responsabilité par service)
 | `ms-delete` | Supprime un employé |
 
 ### Base de données (MySQL 8, port 3306)
-Stocke les données des employés (base `payroll`). Les 4 microservices s'y connectent via JDBC. Elle n'est pas accessible depuis l'extérieur.
+Stocke les données des employés. Les 4 microservices s'y connectent via JDBC. Elle n'est pas accessible depuis l'extérieur.
 
 ### Volume `mysql-payroll-data`
 Stockage persistant : les données restent même si le conteneur MySQL est supprimé ou recréé.
