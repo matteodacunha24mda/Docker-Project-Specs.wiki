@@ -1,0 +1,97 @@
+# Changements du docker-compose : segmentation réseau
+
+## Résumé
+
+Le réseau unique `backend` a été remplacé par **3 réseaux** pour isoler les services.
+
+| Réseau | Rôle |
+|---|---|
+| `db` | Base de données ↔ microservices |
+| `backend` | Microservices ↔ API Gateway |
+| `gateway` | Entrée côté Nginx (API Gateway) |
+
+## Modifications
+
+### 1. Nouveaux réseaux
+
+```yaml
+networks:
+  backend:
+    driver: bridge
+  gateway:   # ajouté
+    driver: bridge
+  db:        # ajouté
+    driver: bridge
+```
+
+### 2. Base de données
+
+Avant : `backend` → Après : `db`
+
+```yaml
+ms-payroll-database:
+  networks:
+    - db
+```
+
+La base n'est plus sur le réseau `backend` : l'API Gateway ne peut plus la joindre.
+
+### 3. Microservices (get, post, put, delete)
+
+Ajout du réseau `db`. Les services post, put et delete héritent de la configuration via l'ancre YAML `*employees-service`.
+
+```yaml
+ms-payroll-employees-get:
+  networks:
+    - backend
+    - db
+```
+
+### 4. API Gateway (Nginx)
+
+Ajout du réseau `gateway`.
+
+```yaml
+ms-payroll-api-gateway:
+  networks:
+    - backend
+    - gateway
+```
+
+## Schéma des accès
+
+```
+gateway ── API Gateway ── backend ── Microservices ── db ── MySQL
+```
+
+- L'API Gateway ne voit que les microservices.
+- Seuls les microservices accèdent à MySQL.
+
+## Commandes
+
+```bash
+# Arrêter et supprimer l'ancienne stack
+docker compose down
+
+# Reconstruire et relancer
+docker compose up -d --build
+
+# Vérifier l'état des conteneurs
+docker compose ps
+
+# Lister les réseaux créés
+docker network ls
+
+# Voir quels conteneurs sont dans un réseau
+docker network inspect <projet>_db
+docker network inspect <projet>_backend
+docker network inspect <projet>_gateway
+```
+
+## Tests d'isolation
+
+```bash
+
+```
+
+
