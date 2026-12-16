@@ -97,6 +97,9 @@ mysql -u payroll -p
 use "nom_db"
 # Voir le contenu
 select * from "tables";
+
+# Connecter depuis un autre container 
+mysql -h ms-payroll-database -u payroll -p
 ```
 
 
