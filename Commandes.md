@@ -89,6 +89,14 @@ docker network inspect <projet>_gateway
 
 # Revenir état de base
 docker system prune -a --volumes
+
+# MYSQL
+docker exec -it ms-payroll-database sh
+mysql -u payroll -p
+# Utiliser la bonne db
+use "nom_db"
+# Voir le contenu
+select * from "tables";
 ```
 
 
