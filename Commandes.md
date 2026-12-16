@@ -100,6 +100,11 @@ select * from "tables";
 
 # Connecter depuis un autre container 
 mysql -h ms-payroll-database -u payroll -p
+
+# TCPDUMP
+tcpdump -i any -nn port 8080
+
+
 ```
 
 
