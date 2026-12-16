@@ -86,7 +86,11 @@ docker network ls
 docker network inspect <projet>_db
 docker network inspect <projet>_backend
 docker network inspect <projet>_gateway
+
+# Revenir état de base
+docker system prune -a --volumes
 ```
+
 
 ## Tests d'isolation
 
