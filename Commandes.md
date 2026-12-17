@@ -104,6 +104,26 @@ mysql -h ms-payroll-database -u payroll -p
 # TCPDUMP
 tcpdump -i any -nn port 8080
 
+# Pour ajouter un microservice il faut ajouter dans docker-compose.yaml
+  ms-payroll-employees-patch:
+    <<: *employees-service
+    build: ms-patch
+    container_name: ms-payroll-employees-patch
+
+# Sous API gateway
+      ms-payroll-employees-patch:
+        condition: service_healthy
+
+# Et dans nginx.conf
+
+    upstream microservice_patch {
+        server ms-payroll-employees-patch:8080;
+    }
+
+        PATCH   microservice_patch;
+
+
+
 
 ```
 
