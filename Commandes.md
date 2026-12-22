@@ -201,3 +201,6 @@ docker compose down -v             # ce projet uniquement
 docker system prune -a --volumes   # ATTENTION : nettoie tout Docker
 ```
 
+```bash
+apt update && apt install -y default-mysql-client
+```
