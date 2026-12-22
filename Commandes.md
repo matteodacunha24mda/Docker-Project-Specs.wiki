@@ -128,10 +128,13 @@ tcpdump -i any -nn port 8080
 ```
 
 
-## Tests d'isolation
+## Commandes utiles
 
-```bash
-
-```
-
-
+docker compose config                 # vérifier la syntaxe du YAML
+docker compose up -d --build          # construire et lancer
+docker compose ps                     # état et ports
+docker compose logs -f <service>      # suivre les logs
+docker compose up -d --build <service>   # reconstruire un seul service
+docker compose restart <service>      # redémarrer (n'applique pas les changements du YAML)
+docker compose down                   # arrêter et supprimer conteneurs et réseaux
+docker compose down -v                # idem + volumes (efface la base !)
