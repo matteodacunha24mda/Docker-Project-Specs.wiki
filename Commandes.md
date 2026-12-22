@@ -128,13 +128,76 @@ tcpdump -i any -nn port 8080
 ```
 
 
-## Commandes utiles
+# Commandes utiles pour l'examen Docker
 
-docker compose config                 # vérifier la syntaxe du YAML
-docker compose up -d --build          # construire et lancer
-docker compose ps                     # état et ports
-docker compose logs -f <service>      # suivre les logs
+## Gérer la stack
+
+```bash
+docker compose config                    # vérifier la syntaxe du YAML
+docker compose up -d --build             # construire et lancer
+docker compose ps                        # état et ports
+docker compose logs -f <service>         # suivre les logs
 docker compose up -d --build <service>   # reconstruire un seul service
-docker compose restart <service>      # redémarrer (n'applique pas les changements du YAML)
-docker compose down                   # arrêter et supprimer conteneurs et réseaux
-docker compose down -v                # idem + volumes (efface la base !)
+docker compose restart <service>         # redémarrer (n'applique pas les changements du YAML)
+docker compose down                      # arrêter et supprimer conteneurs et réseaux
+docker compose down -v                   # idem + volumes (efface la base !)
+```
+
+## Inspecter et dépanner
+
+```bash
+docker exec -it <conteneur> sh           # ouvrir un shell
+docker network ls                        # lister les réseaux
+docker network inspect <projet>_db       # conteneurs présents sur le réseau
+docker inspect <conteneur>               # IP, réseaux, healthcheck
+docker exec ms-payroll-api-gateway nginx -t          # tester nginx.conf
+docker exec ms-payroll-api-gateway nginx -s reload   # recharger nginx.conf
+```
+
+## Tests d'isolation
+
+```bash
+# Doit échouer (aucun résultat) : la gateway ne voit pas la base
+docker exec ms-payroll-api-gateway getent hosts ms-payroll-database
+
+# Doit réussir : la gateway voit un microservice
+docker exec ms-payroll-api-gateway getent hosts ms-payroll-employees-get
+
+# Doit réussir : un microservice atteint le port MySQL
+docker run --rm --network container:ms-payroll-employees-get nicolaka/netshoot nc -zv -w 3 ms-payroll-database 3306
+
+# Tester l'API depuis l'hôte
+curl -i http://localhost:<port>/<route>
+```
+
+## MySQL
+
+```bash
+# Depuis le conteneur de la base
+docker exec -it ms-payroll-database mysql -u payroll -p
+
+# Depuis un autre conteneur (client mysql requis)
+mysql -h ms-payroll-database -u payroll -p
+```
+
+```sql
+SHOW DATABASES;
+USE nom_db;
+SHOW TABLES;
+DESCRIBE nom_table;
+SELECT * FROM nom_table;
+```
+
+## Capture réseau
+
+```bash
+docker run --rm -it --network container:ms-payroll-api-gateway nicolaka/netshoot tcpdump -i any -nn -A port 8080
+```
+
+## Repartir de zéro
+
+```bash
+docker compose down -v             # ce projet uniquement
+docker system prune -a --volumes   # ATTENTION : nettoie tout Docker
+```
+
